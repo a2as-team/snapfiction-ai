@@ -1,5 +1,5 @@
+import asyncio
 import os
-import time
 import tempfile
 import uuid
 
@@ -51,7 +51,7 @@ async def generate_video(
     )
 
     while not operation.done:
-        time.sleep(15)
+        await asyncio.sleep(15)
         operation = client.operations.get(operation)
         logger.info(operation)
 
